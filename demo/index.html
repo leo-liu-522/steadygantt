@@ -31,6 +31,18 @@
   #zooms button:first-child { border-radius: 6px 0 0 6px; }
   #zooms button:last-child { border-radius: 0 6px 6px 0; }
   #status { margin-left: auto; color: #626F86; font-size: 12.5px; }
+  /* 反馈入口：低调的文字链接，不跟工具栏按钮抢视觉。
+     🚨 选择器必须带 `#toolbar >` 前缀：上面那条 `#toolbar > button` 特异性是 (0,1,0,1)，
+     裸 `#btnFeedback` 只有 (0,1,0,0)，压不过它 —— 写成裸 ID 时会长成带边框的普通按钮。
+     （这个坑在应用侧的 static/gantt/src/index.html 里踩过并有 4 条断言钉住，别去掉前缀。）
+     flex:none 是防止被 #status 挤没；放在 #status 之后是因为它带 margin-left:auto。 */
+  #toolbar > button#btnFeedback {
+    margin-left: 10px; flex: none; font-size: 12px; padding: 2px 4px;
+    border: 0; background: transparent; cursor: pointer; color: #626F86;
+    text-decoration: underline; text-underline-offset: 2px; }
+  #toolbar > button#btnFeedback:hover { background: transparent; color: #0052CC; }
+  #toolbar > button#btnFeedback:focus-visible {
+    outline: 2px solid #0052CC; outline-offset: 2px; border-radius: 3px; }
   #stage { display: block; width: 100%; height: 620px; cursor: grab; }
   #stage:active { cursor: grabbing; }
   #toolbar button.primary { background: #3B82F6; color: #fff; border-color: #3B82F6; }
@@ -43,6 +55,28 @@
   #panelBox td, #panelBox th { border-bottom: 1px solid #E5E9EF; padding: 6px 8px;
                                text-align: left; font-size: 12px; }
   #panelBox .dim { color: #64748B; font-size: 11px; }
+
+  /* 暗色跟随（2026-09-04 加）。为什么必须有：v1.3.0 让**画布**按 prefers-color-scheme 变暗，
+     而这张 demo 外壳原本硬编码 #fff ⇒ 暗色访客会看到白页里嵌一块深色画布，像坏了。
+     🔒 颜色全部取自 app/static/gantt/src/theme.ts 的暗色调色板，不要自创：
+        surface #1F1F21 / surfaceHeader #242528 / border #E3E4F21F / borderStrong #7E8188
+        text #CECFD2 / textSubtle #A9ABAF / textSubtlest #96999E
+        barProgress #669DF1（当链接色）/ barDone #4BCE97（当 demo 条绿色）
+     ⚠️ **#panelBox 故意不改暗** —— 应用里 showPanel() 就是硬编码亮色（存量问题，
+        见 NEXT.md「待议」）。让 demo 比产品更好看＝反过来宣传买家看不见的东西。 */
+  @media (prefers-color-scheme: dark) {
+    body { background: #1F1F21; color: #CECFD2; }
+    #demobar { background: #242528; border-bottom-color: #E3E4F21F; color: #4BCE97; }
+    #demobar b { color: #4BCE97; }
+    #demobar a { color: #669DF1; }
+    #toolbar { background: #242528; border-bottom-color: #E3E4F21F; }
+    #toolbar .brand { color: #CECFD2; }
+    #zooms button, #toolbar > button { background: #1F1F21; border-color: #7E8188; color: #A9ABAF; }
+    #zooms button:hover, #toolbar > button:hover:not(:disabled) { background: #2B2C2F; }
+    #status { color: #96999E; }
+    #toolbar > button#btnFeedback { background: transparent; color: #96999E; }
+    #toolbar > button#btnFeedback:hover { color: #669DF1; }
+  }
   #panelBox .warn { color: #B45309; background: #FEF3C7; padding: 6px 10px; border-radius: 6px; }
   .pbtns { margin-top: 14px; display: flex; gap: 10px; }
   .pbtns .primary { background: #3B82F6; color: #fff; border-color: #3B82F6; }
@@ -73,6 +107,7 @@
     <button id="btnDiscard" style="display:none">Discard drafts</button>
     <button id="btnUndo" style="display:none">Undo last sync</button>
     <span id="status">Loading…</span>
+    <button id="btnFeedback" title="Report a problem, ask a question, or request a feature">Feedback</button>
   </div>
   <canvas id="stage"></canvas>
   <div id="panel" style="display:none">
