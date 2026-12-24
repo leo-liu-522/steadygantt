@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady Timesheet for Jira</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root { --blue:#0052CC; --ink:#172B4D; --sub:#44546F; --line:#DCDFE4; --soft:#F7F8F9; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color:var(--ink); }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:1.7rem; margin-bottom:6px; }
+  .meta { color:var(--sub); font-size:.9rem; margin-bottom:28px; }
+  h2 { font-size:1.15rem; margin:30px 0 10px; }
+  p, li { color:var(--sub); font-size:.97rem; }
+  p b, li b { color:var(--ink); }
+  ul { padding-left:22px; margin:8px 0; }
+  .callout { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:18px 0; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Steady Timesheet</h1>
+<p class="meta">A free, read-only timesheet for Jira Cloud</p>
+
+<div class="callout">
+  <p><b>What it does:</b> Steady Timesheet turns the time your team already logs in Jira into a
+  timesheet. Pick a period, group the hours the way you need, click any number to see the worklogs
+  behind it, and export to Excel or CSV. It never changes anything in Jira.</p>
+</div>
+
+<h2>Where to find it</h2>
+<ul>
+  <li><b>Across projects:</b> open the Apps menu in Jira and choose Steady Timesheet.</li>
+  <li><b>In one project:</b> open the project and choose the Timesheet tab.</li>
+</ul>
+
+<h2>How to use it</h2>
+<ul>
+  <li><b>Period.</b> Choose this week, last week, this month, last month, the last 30 days, or set
+  your own dates. The arrows move one period back or forward. A period can be up to one year.</li>
+  <li><b>Projects and people.</b> In the Apps menu view you can tick up to 20 projects. Leave it on
+  All projects to see everything you can browse. Use the people menu to show only some of the team,
+  or tick Only my time.</li>
+  <li><b>Group by.</b> Group rows by person, project, epic or parent, issue, or issue type. Add a
+  second level and click a row to open it.</li>
+  <li><b>Columns.</b> Show a column per day, week or month. Auto picks one that fits the period.</li>
+  <li><b>Details.</b> Click any number to see the worklogs it's made of, with comments and links to
+  the issues.</li>
+  <li><b>Export.</b> Download the timesheet and every worklog as Excel, or either one as CSV. Hours
+  are exported as numbers.</li>
+</ul>
+
+<h2>Where the hours come from</h2>
+<p>Steady Timesheet reads Jira worklogs. That's the time people enter with Log work on an issue, and
+the time written by any other app that saves Jira worklogs. If nobody has logged time in the period,
+the timesheet is empty.</p>
+<p>Each worklog counts on the day it started in your own Jira time zone.</p>
+
+<h2>What you can see</h2>
+<p>The app works with your own Jira permissions. You only see time on issues you can already browse.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>One report reads up to 5,000 issues and 50,000 worklogs. If a report hits a limit, the status
+  line says so. Pick fewer projects or a shorter period.</li>
+  <li>Time tracking has to be turned on for your Jira site.</li>
+</ul>
+
+<h2>Permissions and data</h2>
+<p>The app asks for one permission, to read Jira work. It doesn't write to Jira and it doesn't store
+your data anywhere. The <a href="timesheet-privacy.html">Privacy Policy</a> has the detail.</p>
+
+<h2>Support</h2>
+<p>I'm the developer. Write to <a href="mailto:steadygantt@outlook.com">steadygantt@outlook.com</a> and you'll hear back within 24 hours.</p>
+
+<p style="margin-top:36px"><a href="timesheet-privacy.html">Privacy Policy</a> · <a href="timesheet-terms.html">Terms of Service</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Steady Timesheet</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root { --blue:#0052CC; --ink:#172B4D; --sub:#44546F; --line:#DCDFE4; --soft:#F7F8F9; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color:var(--ink); }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:1.7rem; margin-bottom:6px; }
+  .meta { color:var(--sub); font-size:.9rem; margin-bottom:28px; }
+  h2 { font-size:1.15rem; margin:30px 0 10px; }
+  p, li { color:var(--sub); font-size:.97rem; }
+  p b, li b { color:var(--ink); }
+  ul { padding-left:22px; margin:8px 0; }
+  .callout { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:18px 0; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Privacy Policy</h1>
+<p class="meta">Steady Timesheet for Jira · Effective December 24, 2026</p>
+
+<div class="callout">
+  <p><b>Summary:</b> Steady Timesheet only reads. It has no servers of its own and stores none of
+  your Jira data. Nothing is sent to us or to any third party, and the app contains no analytics,
+  trackers, or third-party scripts.</p>
+</div>
+
+<h2>Who we are</h2>
+<p>Steady Timesheet is a Jira Cloud app built on the Atlassian Forge platform, developed and operated
+by an independent developer. Contact: <a href="mailto:steadygantt@outlook.com">steadygantt@outlook.com</a>.</p>
+
+<h2>What data the app accesses</h2>
+<p>When you open a report, the app reads the following through Atlassian's official APIs, with your
+own Jira permissions and only for the duration of your session:</p>
+<ul>
+  <li>For issues that have time logged in the period you picked: issue key, summary, issue type,
+  project key and name, and the key and summary of the parent issue.</li>
+  <li>The worklogs on those issues: who logged the time (display name and Atlassian account ID), when
+  it started, how long it was, and the worklog comment.</li>
+  <li>When you open the project menu: the keys and names of the projects you can see.</li>
+</ul>
+<p>It also receives your Atlassian account ID and time zone from Jira, to offer Only my time and to
+place each worklog on the right day.</p>
+<p>The app never writes to Jira. It asks for a single read permission.</p>
+
+<h2>What data the app stores</h2>
+<ul>
+  <li><b>On our systems:</b> nothing. We do not operate any.</li>
+  <li><b>In Atlassian's app storage:</b> nothing. The app does not use it.</li>
+  <li><b>In your browser:</b> your display settings only (period preset, grouping, columns, time
+  format, sort order, first day of the week, and the Only my time switch). No Jira data is kept.</li>
+</ul>
+<p>The report itself is built in your browser's memory and is gone when you close the page. We cannot
+see your Jira data, your settings, or anything else about your site.</p>
+
+<h2>Exports</h2>
+<p>When you export, the Excel or CSV file is created in your browser and saved to your own device. It
+is not uploaded anywhere. What you do with the file afterwards is up to you.</p>
+
+<h2>Data leaving Atlassian</h2>
+<p>None. The app declares no external endpoints and the Forge platform enforces this at runtime. The
+production version of Steady Timesheet is eligible for Atlassian's
+<a href="https://go.atlassian.com/runs-on-atlassian">Runs on Atlassian</a> program, which certifies
+exactly this property.</p>
+
+<h2>Analytics, cookies, and trackers</h2>
+<p>None. The app sets no cookies, loads no third-party scripts, and includes no analytics or
+telemetry of any kind.</p>
+
+<h2>Data retention and deletion</h2>
+<p>There is nothing for us to retain or delete. The display settings in your browser can be cleared
+at any time through your browser settings.</p>
+
+<h2>Changes to this policy</h2>
+<p>If the app's data practices ever change (for example, a future feature that requires new
+permissions), this page will be updated before the change ships, and the change will be visible in
+the app's requested scopes, which Atlassian requires administrators to re-approve.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy are answered within 24 hours: <a href="mailto:steadygantt@outlook.com">steadygantt@outlook.com</a>.</p>
+
+<p style="margin-top:36px"><a href="timesheet.html">← Back to Steady Timesheet</a></p>
+
+</div>
+</body>
+</html>
