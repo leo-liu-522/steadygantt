@@ -26,7 +26,7 @@
 <div class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">SteadyGantt and SteadyGantt Lite for Jira · Effective August 13, 2026 · Updated December 23, 2026</p>
+<p class="meta">SteadyGantt and SteadyGantt Lite for Jira · Effective August 13, 2026 · Updated December 24, 2026</p>
 
 <div class="callout">
   <p><b>Summary:</b> SteadyGantt has no servers of its own. Your Jira data never leaves Atlassian's
@@ -46,6 +46,10 @@ parent issues in other projects: summary, issue
 type, parent/epic relationship, start date, due date, status, assignee display name, labels, and
 issue links. It also reads the names and release dates of the project's versions, so it can mark
 release dates on the chart. This is the minimum needed to draw the chart.</p>
+<p>The multi-project view in the full SteadyGantt opens from the Apps menu. To let you pick what to
+show, it reads the keys and names of the projects you can see, and the names of your starred filters
+and the filters you own. It then reads the same issue fields listed above for the projects or the
+filter you picked, and the versions of those projects.</p>
 <p>The app writes to Jira in exactly one case: after you review a change summary ("diff") and
 explicitly confirm it. Only the date fields you checked are written. Every sync can be undone in
 one click.</p>
@@ -54,7 +58,11 @@ one click.</p>
 <ul>
   <li><b>View preferences</b> (zoom level, scroll position, collapsed groups, panel width) are saved in
   Forge storage — a storage service hosted entirely by Atlassian inside your Jira site's data boundary —
-  keyed by your Atlassian account ID and the project key, so your view is restored on any device.</li>
+  keyed by your Atlassian account ID and the project key (or your selection in the multi-project
+  view), so your view is restored on any device.</li>
+  <li><b>Your last selection in the multi-project view</b> (project keys and names, or a saved filter's
+  ID and name) is saved in Forge storage and in your browser's localStorage, so the view reopens with
+  the same projects.</li>
   <li><b>A local cache of the task list</b> is kept in your own browser's localStorage so the chart
   reopens instantly. This cache never leaves your browser and is refreshed automatically.</li>
 </ul>
