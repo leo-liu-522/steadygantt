@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady Markdown for Confluence</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root { --blue:#0052CC; --ink:#172B4D; --sub:#44546F; --line:#DCDFE4; --soft:#F7F8F9; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color:var(--ink); }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:1.7rem; margin-bottom:6px; }
+  .meta { color:var(--sub); font-size:.9rem; margin-bottom:28px; }
+  h2 { font-size:1.15rem; margin:30px 0 10px; }
+  p, li { color:var(--sub); font-size:.97rem; }
+  p b, li b { color:var(--ink); }
+  ul { padding-left:22px; margin:8px 0; }
+  .callout { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:18px 0; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Steady Markdown</h1>
+<p class="meta">A free Markdown macro for Confluence Cloud</p>
+
+<div class="callout">
+  <p><b>What it does:</b> Steady Markdown renders Markdown on your Confluence pages. If your site uses
+  the legacy Render Markdown app, it also finds those macros and converts them in place, so the pages
+  keep working after Atlassian ends support for Connect apps on January 31, 2027.</p>
+</div>
+
+<h2>Add Markdown to a page</h2>
+<ul>
+  <li>Edit a page, type <b>/steady</b> and pick Steady Markdown.</li>
+  <li>Write or paste Markdown on the left. The preview on the right updates as you type.</li>
+  <li>Click Save, then publish the page.</li>
+  <li>To change it later, select the macro in the editor and click its name tag.</li>
+</ul>
+
+<h2>What it renders</h2>
+<p>Headings, lists, task lists, tables with alignment, block quotes, links, footnotes, emoji codes
+like <code>:rocket:</code>, heading anchors, and fenced code with highlighting for 23 languages. Text
+inside the macro is found by Confluence search. Dark mode follows your Confluence theme.</p>
+
+<h2>Legacy rendering</h2>
+<p>Each macro has a Legacy rendering switch. Converted macros have it on, so they look the way they
+did in Render Markdown: a single line break starts a new line, HTML is shown as text, quotes and
+dashes are typeset, and <code>-&gt;text&lt;-</code> is centered. New macros have it off and use standard
+Markdown, where HTML is allowed after filtering and task lists show as checkboxes. You can change the
+switch on any macro.</p>
+
+<h2>Move from Render Markdown</h2>
+<p>You need to be a Confluence admin. Open Confluence administration, then Apps, then Steady Markdown
+migration.</p>
+<ul>
+  <li><b>Scan.</b> Lists every page and blog post that has a legacy Markdown macro. Scanning only reads.</li>
+  <li><b>Preview.</b> Shows the Markdown stored in the old macro next to how Steady Markdown renders it.</li>
+  <li><b>Convert.</b> One page, the pages you ticked, or all of them. You can stop a batch at any time.</li>
+  <li><b>Undo.</b> One page or all of them, until you leave the migration page. After that, restore the
+  earlier version from the page's history.</li>
+</ul>
+
+<h2>What a conversion changes</h2>
+<ul>
+  <li>Only the macro is replaced. The rest of the page is saved as it was.</li>
+  <li>Every save is read back and checked. If anything else on the page changed, the page is put
+  back and the row shows why.</li>
+  <li>Each converted page gets one new version, with a note saying what was converted.</li>
+  <li>People watching a page may get a notification, as with any edit.</li>
+  <li>Undo puts back only the macro. Edits other people made after the conversion stay.</li>
+</ul>
+
+<h2>What it leaves alone</h2>
+<ul>
+  <li>Pages you can't edit. They are listed as failed and not changed.</li>
+  <li>Archived pages, drafts and pages in the trash.</li>
+  <li>Macros named markdown that belong to a different app.</li>
+  <li>Macros it can't tie to Render Markdown, unless you tick the box to include them. This happens
+  when a macro sits inside another macro, or when Render Markdown is already uninstalled.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>External images aren't loaded. They show as links, because the app makes no requests outside
+  Atlassian. Render Markdown did load them, so this is the one visible difference after converting.
+  The migration page tells you how many images are affected.</li>
+  <li>Export to PDF and Word doesn't include the macro's content.</li>
+  <li>Code highlighting has one color scheme. Languages outside the 23 built in show without colors.</li>
+  <li>Confluence search can take a few minutes to notice new edits. If a page is missing from a scan,
+  scan again a little later.</li>
+</ul>
+
+<h2>Permissions and data</h2>
+<p>The macro itself calls no API. The migration page searches for pages with the legacy macro, reads
+them, and saves the ones you convert. It doesn't store your data anywhere. The
+<a href="markdown-privacy.html">Privacy Policy</a> has the detail.</p>
+<p>Steady Markdown isn't affiliated with the Render Markdown app or its vendor.</p>
+
+<h2>Support</h2>
+<p>I'm the developer. Write to <a href="mailto:steadygantt@outlook.com">steadygantt@outlook.com</a> and you'll hear back within 24 hours.</p>
+
+<p style="margin-top:36px"><a href="markdown-privacy.html">Privacy Policy</a> · <a href="markdown-terms.html">Terms of Service</a></p>
+
+</div>
+</body>
+</html>

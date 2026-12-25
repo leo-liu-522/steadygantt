@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Steady Markdown</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root { --blue:#0052CC; --ink:#172B4D; --sub:#44546F; --line:#DCDFE4; --soft:#F7F8F9; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color:var(--ink); }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:1.7rem; margin-bottom:6px; }
+  .meta { color:var(--sub); font-size:.9rem; margin-bottom:28px; }
+  h2 { font-size:1.15rem; margin:30px 0 10px; }
+  p, li { color:var(--sub); font-size:.97rem; }
+  p b, li b { color:var(--ink); }
+  ul { padding-left:22px; margin:8px 0; }
+  .callout { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:18px 0; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Privacy Policy</h1>
+<p class="meta">Steady Markdown for Confluence · Effective December 25, 2026</p>
+
+<div class="callout">
+  <p><b>Summary:</b> Steady Markdown has no servers of its own and stores none of your Confluence data
+  outside Confluence. Nothing is sent to us or to any third party, and the app contains no analytics,
+  trackers, or third-party scripts.</p>
+</div>
+
+<h2>Who we are</h2>
+<p>Steady Markdown is a Confluence Cloud app built on the Atlassian Forge platform, developed and
+operated by an independent developer. Contact: <a href="mailto:steadygantt@outlook.com">steadygantt@outlook.com</a>.</p>
+
+<h2>What the macro accesses</h2>
+<p>The macro reads its own settings from the page it sits on: the Markdown you typed, and the
+highlighting and legacy rendering switches. It turns that Markdown into HTML in your browser. It
+calls no Confluence API and reads nothing else from your site.</p>
+
+<h2>What the migration page accesses</h2>
+<p>The migration page is only available to Confluence admins. It works through Atlassian's official
+APIs, with the admin's own permissions, and only while the page is open:</p>
+<ul>
+  <li><b>When you scan:</b> it searches for pages and blog posts that contain a macro named markdown,
+  and receives their ID, title, type and space name. It then reads the body, title, status and version
+  number of each of those pages to count the legacy macros.</li>
+  <li><b>When you preview:</b> it reads the body of that page again and shows the Markdown stored in
+  its legacy macros.</li>
+  <li><b>When you convert or undo:</b> it reads the page body, replaces the macro, and saves the page
+  as a new version. It then reads the page once more to check the result.</li>
+</ul>
+<p>It can only read and change pages that the admin using it can read and edit.</p>
+
+<h2>What data the app stores</h2>
+<ul>
+  <li><b>On our systems:</b> nothing. We do not operate any.</li>
+  <li><b>In Atlassian's app storage:</b> nothing. The app does not use it.</li>
+  <li><b>In your browser's storage:</b> nothing. The app sets no cookies and saves nothing locally.</li>
+  <li><b>In your Confluence pages:</b> the Markdown you put in a macro is saved as part of that page,
+  like any other page content, and is included in Confluence search.</li>
+</ul>
+<p>While the migration page is open, your browser's memory holds the list of pages found and, so that
+Undo works, the original markup of the macros it converted. This is gone when you close or leave the
+page. We cannot see your pages, your Markdown, or anything else about your site.</p>
+
+<h2>Data leaving Atlassian</h2>
+<p>None. The app declares no external endpoints and the Forge platform enforces this at runtime. For
+the same reason, images hosted outside Atlassian are not loaded. They are shown as links, and your
+browser only contacts that site if you click one. Steady Markdown is eligible for Atlassian's
+<a href="https://go.atlassian.com/runs-on-atlassian">Runs on Atlassian</a> program, which certifies
+exactly this property.</p>
+
+<h2>Analytics, cookies, and trackers</h2>
+<p>None. The app sets no cookies, loads no third-party scripts, and includes no analytics or
+telemetry of any kind.</p>
+
+<h2>Data retention and deletion</h2>
+<p>There is nothing for us to retain or delete. Markdown saved in a macro stays in your Confluence
+page until you edit or delete it, and follows your site's own retention rules. Uninstalling the app
+does not delete page content.</p>
+
+<h2>Changes to this policy</h2>
+<p>If the app's data practices ever change (for example, a future feature that requires new
+permissions), this page will be updated before the change ships, and the change will be visible in
+the app's requested scopes, which Atlassian requires administrators to re-approve.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy are answered within 24 hours: <a href="mailto:steadygantt@outlook.com">steadygantt@outlook.com</a>.</p>
+
+<p style="margin-top:36px"><a href="markdown.html">← Back to Steady Markdown</a></p>
+
+</div>
+</body>
+</html>
